@@ -1,27 +1,18 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <title>Bulmaca QR</title>
-    <style>
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background-color: #111;
-            color: #fff;
-            font-family: Arial, sans-serif;
-            flex-direction: column;
-        }
-        h1 {
-            margin-bottom: 20px;
-        }
-    </style>
-</head>
-<body>
-    <h1>Bulmacayı Açmak İçin QR Kodu Okut!</h1>
-    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://www.mediafire.com/file/s0brkdm1nuzqhmy/pw.rar/file" alt="QR Kod">
-    <p>QR kodu okut ve gizli dosyaya ulaş!</p>
-</body>
-</html>
+import qrcode
+
+# MediaFire linkin
+url = "https://www.mediafire.com/folder/0erfbe0d3cxu6/unknown"
+
+qr = qrcode.QRCode(
+    version=1,
+    error_correction=qrcode.constants.ERROR_CORRECT_H,
+    box_size=10,
+    border=4,
+)
+qr.add_data(url)
+qr.make(fit=True)
+
+img = qr.make_image(fill_color="black", back_color="white")
+img.save("mediafire_qr.png")
+
+print("QR kodu oluşturuldu: mediafire_qr.png")
