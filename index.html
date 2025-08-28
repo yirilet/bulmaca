@@ -1,70 +1,259 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>MediaFire QR Kodu</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MediaFire Klasörü | QR Kod</title>
+  <meta name="description" content="MediaFire klasörü bağlantısı için QR kod sayfası." />
+  <meta property="og:title" content="MediaFire Klasörü | QR Kod" />
+  <meta property="og:description" content="Bu sayfa MediaFire klasörü bağlantısına hızlıca erişmek için QR kod içerir." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://app.mediafire.com/folder/0erfbe0d3cxu6/unknown" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🔗</text></svg>">
   <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121833;
+      --text: #ecf0ff;
+      --muted: #b8c0ff;
+      --accent: #7aa2ff;
+      --accent-2: #9c7aff;
+      --border: #2a335e;
+      --ok: #2ecc71;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
     body {
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 2rem;
-      background-color: #f0f0f0;
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 900px at 80% -10%, rgba(122,162,255,0.15), transparent 60%),
+                  radial-gradient(1000px 700px at -10% 110%, rgba(156,122,255,0.12), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
     }
-
-    #qrcode {
-      margin-top: 20px;
+    .wrap {
+      width: min(720px, 92vw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+      padding: 28px;
     }
-
-    .link-box {
-      margin-top: 1rem;
-      padding: 1rem;
-      background-color: #fff;
-      border-radius: 8px;
-      display: inline-block;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    header {
+      display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      margin-bottom: 16px;
     }
-
-    a {
-      color: #1a73e8;
-      text-decoration: none;
+    .title {
+      display: flex; align-items: center; gap: 12px; flex: 1 1 auto;
     }
-
-    a:hover {
-      text-decoration: underline;
+    .title h1 { font-size: 22px; margin: 0; letter-spacing: 0.2px; }
+    .title .url {
+      color: var(--muted);
+      font-size: 12px;
+      word-break: break-all;
+      max-width: 100%;
+    }
+    .badge {
+      border: 1px solid var(--border);
+      background: #0d1430cc;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .card {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .qr-box {
+      display: grid; place-items: center; padding: 14px; border-radius: 16px;
+      background: conic-gradient(from 180deg at 50% 50%, rgba(122,162,255,0.08), rgba(156,122,255,0.08));
+    }
+    #qrcode { width: 100%; height: 100%; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+    button, a.btn {
+      appearance: none; border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      color: var(--text); font-weight: 600; letter-spacing: 0.2px;
+      padding: 10px 14px; border-radius: 12px; cursor: pointer;
+      transition: transform .05s ease, box-shadow .2s ease, border-color .2s ease;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    }
+    button:hover, a.btn:hover { transform: translateY(-1px); border-color: #3a4590; }
+    .primary { border-color: #3a4590; box-shadow: 0 8px 30px rgba(122,162,255,0.15); }
+    .ok { border-color: #1f9f57; box-shadow: 0 8px 30px rgba(46,204,113,0.15); }
+    .input-row {
+      display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0e1533;
+      color: var(--text);
+      outline: none;
+    }
+    footer { margin-top: 10px; color: var(--muted); font-size: 12px; text-align: center; }
+    .hint { font-size: 12px; color: var(--muted); }
+    .row { display: grid; gap: 12px; }
+    @media (min-width: 720px) {
+      .card { grid-template-columns: 280px 1fr; }
+      .qr-box { padding: 18px; }
     }
   </style>
 </head>
 <body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10.59 13.41a1.996 1.996 0 0 0 2.82 0l3.59-3.59a2 2 0 1 0-2.83-2.83l-.88.88" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M13.41 10.59a1.996 1.996 0 0 0-2.82 0l-3.59 3.59a2 2 0 1 0 2.83 2.83l.88-.88" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <div>
+          <h1>MediaFire Klasörü — QR Kod</h1>
+          <div class="url" id="displayUrl">https://app.mediafire.com/folder/0erfbe0d3cxu6/unknown</div>
+        </div>
+      </div>
+      <span class="badge" id="status">Hazır</span>
+    </header>
 
-  <h1>MediaFire Klasör QR Kodu</h1>
+    <div class="card">
+      <div class="qr-box">
+        <div id="qrcode" aria-label="QR Code"></div>
+      </div>
+      <div class="row">
+        <div class="input-row">
+          <input type="text" id="urlInput" value="https://app.mediafire.com/folder/0erfbe0d3cxu6/unknown" aria-label="Bağlantı" />
+          <button class="primary" id="updateBtn" title="Bağlantıdan QR üret">QR Güncelle</button>
+        </div>
+        <div class="controls">
+          <button id="copyBtn" title="Bağlantıyı kopyala">Kopyala</button>
+          <button id="downloadBtn" class="ok" title="QR'ı PNG olarak indir">PNG İndir</button>
+          <button id="printBtn" title="QR'ı yazdır">Yazdır</button>
+        </div>
+        <p class="hint">Bu sayfayı GitHub Pages ile yayınlayabilirsiniz. Aşağıdaki alanı kendi linkinizle değiştirebilirsiniz.</p>
+      </div>
+    </div>
 
-  <div id="qrcode"></div>
-
-  <div class="link-box">
-    <p>Link: 
-      <a href="https://www.mediafire.com/folder/0erfbe0d3cxu6/unknown" target="_blank">
-        MediaFire Klasörünü Aç
-      </a>
-    </p>
+    <footer>
+      <span>© <span id="year"></span> • QR kod tek dosya içinde istemci tarafında üretilir.</span>
+    </footer>
   </div>
 
-  <!-- QRCode.js kütüphanesi -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- QRCode.js (küçük, bağımsız) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-MN6Y0H2tJfPj2bWmYf9m6kYp6rP8r2Rz7D7k7nB3O8mY2c1m0Sgq2m0hKf6j8fLrZ0oGv5nQhZyQb7r8S2G8Mg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
-    // MediaFire linkini buraya yaz
-    const link = "https://www.mediafire.com/folder/0erfbe0d3cxu6/unknown";
+    const urlInput = document.getElementById('urlInput');
+    const displayUrl = document.getElementById('displayUrl');
+    const statusBadge = document.getElementById('status');
+    const updateBtn = document.getElementById('updateBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const printBtn = document.getElementById('printBtn');
+    const yearSpan = document.getElementById('year');
 
-    // QR kodu oluştur
-    const qrcode = new QRCode(document.getElementById("qrcode"), {
-      text: link,
-      width: 200,
-      height: 200,
-      colorDark : "#000000",
-      colorLight : "#ffffff",
-      correctLevel : QRCode.CorrectLevel.H
+    const DEFAULT_URL = urlInput.value.trim();
+    yearSpan.textContent = new Date().getFullYear();
+
+    function setStatus(text, ok=false) {
+      statusBadge.textContent = text;
+      statusBadge.style.borderColor = ok ? '#1f9f57' : 'var(--border)';
+      statusBadge.style.color = ok ? 'white' : 'var(--muted)';
+      statusBadge.style.background = ok ? '#1f9f57' : '#0d1430cc';
+    }
+
+    // QR oluşturucu
+    let qr;
+    function buildQR(text) {
+      const container = document.getElementById('qrcode');
+      container.innerHTML = '';
+      qr = new QRCode(container, {
+        text,
+        width: 260,
+        height: 260,
+        correctLevel: QRCode.CorrectLevel.M,
+      });
+    }
+
+    function sanitizeUrl(u) {
+      try {
+        const url = new URL(u);
+        return url.toString();
+      } catch (e) {
+        return u.trim();
+      }
+    }
+
+    // İlk yüklemede varsayılan link
+    buildQR(DEFAULT_URL);
+
+    // Güncelle butonu
+    updateBtn.addEventListener('click', () => {
+      const val = sanitizeUrl(urlInput.value);
+      displayUrl.textContent = val;
+      buildQR(val);
+      setStatus('Güncellendi', true);
+      setTimeout(() => setStatus('Hazır'), 1500);
+      history.replaceState(null, '', `#${encodeURIComponent(val)}`);
     });
-  </script>
 
+    // URL kopyalama
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(urlInput.value);
+        setStatus('Kopyalandı', true);
+        setTimeout(() => setStatus('Hazır'), 1200);
+      } catch (e) {
+        setStatus('Kopyalanamadı');
+        alert('Kopyalama başarısız. Manuel seçip kopyalayın.');
+      }
+    });
+
+    // PNG indirme
+    downloadBtn.addEventListener('click', () => {
+      const canvas = document.querySelector('#qrcode canvas');
+      const img = document.querySelector('#qrcode img');
+      let dataURL;
+      if (canvas) {
+        dataURL = canvas.toDataURL('image/png');
+      } else if (img) {
+        // Bazı tarayıcılarda kütüphane img oluşturabilir
+        // Bunu canvas'a çizip indiriyoruz
+        const c = document.createElement('canvas');
+        c.width = img.width; c.height = img.height;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        dataURL = c.toDataURL('image/png');
+      }
+      if (!dataURL) return alert('İndirme için veri üretilemedi');
+      const a = document.createElement('a');
+      a.href = dataURL;
+      a.download = 'qr-mediafire.png';
+      a.click();
+    });
+
+    // Yazdırma
+    printBtn.addEventListener('click', () => window.print());
+
+    // Hash ile otomatik URL set etme (sayfa linkine #<url> eklerseniz)
+    if (location.hash && location.hash.length > 1) {
+      try {
+        const hashUrl = decodeURIComponent(location.hash.slice(1));
+        if (hashUrl) {
+          urlInput.value = hashUrl;
+          displayUrl.textContent = hashUrl;
+          buildQR(hashUrl);
+        }
+      } catch (e) {}
+    }
+  </script>
 </body>
 </html>
